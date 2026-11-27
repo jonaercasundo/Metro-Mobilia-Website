@@ -203,6 +203,15 @@
                 Get a Quote
             </a>
 
+            <a
+                href="{{ auth()->check() && auth()->user()->is_admin ? route('admin.dashboard') : route('admin.login') }}"
+                class="border border-[#c8b89a] bg-[#c8b89a] px-5 py-2.5
+                       text-[11px] uppercase tracking-[0.14em] text-[#0d0d0d]
+                       transition hover:bg-[#d8c9ae]"
+            >
+                {{ auth()->check() && auth()->user()->is_admin ? 'Admin' : 'Sign in' }}
+            </a>
+
         </div>
 
 
@@ -398,6 +407,17 @@
                        hover:bg-white hover:text-[#0d0d0d]"
             >
                 Get a Quote
+            </a>
+
+            <a
+                href="{{ auth()->check() && auth()->user()->is_admin ? route('admin.dashboard') : route('admin.login') }}"
+                @click="open = false"
+                class="mt-3 block border border-[#c8b89a] bg-[#c8b89a]
+                       px-5 py-3 text-center text-xs uppercase
+                       tracking-[0.15em] text-[#0d0d0d] transition
+                       hover:bg-[#d8c9ae]"
+            >
+                {{ auth()->check() && auth()->user()->is_admin ? 'Admin' : 'Sign in' }}
             </a>
 
         </div>
