@@ -43,8 +43,8 @@
                             active: 0,
                             images: [
                                 {
-                                    src: '{{ asset($pageContent?->image_path ?: 'images/warehouse_01.jpg') }}',
-                                    alt: "{{ $pageContent?->image_alt ?: 'Metro Mobilia warehouse operations' }}",
+                                    src: {{ \Illuminate\Support\Js::from(asset($pageContent?->image_path ?: 'images/warehouse_01.jpg')) }},
+                                    alt: {{ \Illuminate\Support\Js::from($pageContent?->image_alt ?: 'Metro Mobilia warehouse operations') }},
                                     label: 'Operations',
                                     caption: 'Reliable logistics, organized inventory, and coordinated delivery supporting projects across the Philippines.'
                                 },

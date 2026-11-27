@@ -72,6 +72,8 @@ RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache /var/lib/me
 
 RUN printf '%s\n' 'opcache.enable=1' 'opcache.validate_timestamps=0' 'opcache.memory_consumption=128' 'opcache.max_accelerated_files=20000' > /usr/local/etc/php/conf.d/opcache.ini
 
+RUN printf '%s\n' 'upload_max_filesize=5M' 'post_max_size=160M' 'max_file_uploads=31' > /usr/local/etc/php/conf.d/uploads.ini
+
 
 EXPOSE 80
 

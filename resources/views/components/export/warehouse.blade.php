@@ -42,8 +42,8 @@
                             active: 0,
                             images: [
                                 {
-                                    src: '{{ asset($pageContent?->image_path ?: 'images/export_showroom_1.jpg') }}',
-                                    alt: "{{ $pageContent?->image_alt ?: 'Metro Mobilia showroom furniture collection' }}",
+                                    src: {{ \Illuminate\Support\Js::from(asset($pageContent?->image_path ?: 'images/export_showroom_1.jpg')) }},
+                                    alt: {{ \Illuminate\Support\Js::from($pageContent?->image_alt ?: 'Metro Mobilia showroom furniture collection') }},
                                     label: 'Furniture Collection',
                                     caption: 'Explore thoughtfully curated furniture collections designed to bring comfort, character, and timeless style to every space.'
                                 },

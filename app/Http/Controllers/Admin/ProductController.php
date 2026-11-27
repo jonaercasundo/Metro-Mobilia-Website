@@ -107,10 +107,20 @@ class ProductController extends Controller
             'is_published' => ['required', 'boolean'],
             'image_upload' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'gallery' => ['nullable', 'array', 'max:30'],
-            'gallery.*.id' => ['nullable', 'integer'],
+            'gallery.*.id' => [
+                'nullable',
+                'bail',
+                'integer',
+                'distinct',
+                $product === null
+                    ? 'prohibited'
+                    : Rule::exists(ProductImage::class, 'id')->where('product_id', $product->getKey()),
+            ],
             'gallery.*.name' => ['nullable', 'string', 'max:255'],
             'gallery.*.image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'gallery.*.delete' => ['nullable', 'boolean'],
+        ], [
+            'gallery.*.id.exists' => 'A gallery item has changed or been removed. Reload the edit page before saving again.',
         ]);
 
         foreach ($validated['gallery'] ?? [] as $index => $entry) {
