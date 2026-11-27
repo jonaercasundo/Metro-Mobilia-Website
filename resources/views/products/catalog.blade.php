@@ -156,7 +156,7 @@
                                 @if(!empty($product['image']))
 
                                     <img
-                                        src="{{ asset('images/' . $product['image']) }}"
+                                        src="{{ str_starts_with($product['image'], 'storage/') ? asset($product['image']) : asset('images/' . $product['image']) }}"
                                         alt="{{ $product['name'] }}"
                                         class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                         loading="lazy"

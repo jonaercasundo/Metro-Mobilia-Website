@@ -30,5 +30,7 @@ class DatabaseSeeder extends Seeder
             'password' => $password,
             'is_admin' => true,
         ])->save();
+
+        $this->call(ProductSeeder::class);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -99,7 +100,7 @@ class ProductController extends Controller
                         'image' => 'brands/Force Motion and energy kits.png',
                     ],
                 ],
-                
+
             ],
 
             [
@@ -425,13 +426,14 @@ class ProductController extends Controller
             $type = 'export';
         }
 
-        return array_values(
-            array_filter(
-                $this->products(),
-                fn ($product) =>
-                    strtolower($product['type'] ?? '') === $type
-            )
-        );
+        return Product::query()
+            ->with('images')
+            ->where('type', $type)
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn (Product $product): array => $this->productToArray($product))
+            ->all();
     }
 
     /**
@@ -460,8 +462,7 @@ class ProductController extends Controller
             $products = array_values(
                 array_filter(
                     $products,
-                    fn ($product) =>
-                        ($product['category'] ?? '') === $activeCategory
+                    fn ($product) => ($product['category'] ?? '') === $activeCategory
                 )
             );
         }
@@ -490,19 +491,20 @@ class ProductController extends Controller
      */
     public function show(string $code)
     {
-        $product = collect($this->products())
-            ->firstWhere('code', $code);
+        $product = Product::query()
+            ->with('images')
+            ->where('code', $code)
+            ->where('is_published', true)
+            ->first();
 
         if (! $product) {
             abort(404);
         }
 
-        $catalogType = strtolower(
-            $product['type'] ?? 'export'
-        );
+        $catalogType = strtolower($product->type);
 
         return view('products.show', [
-            'product' => $product,
+            'product' => $this->productToArray($product),
             'catalogType' => $catalogType,
         ]);
     }
@@ -521,5 +523,28 @@ class ProductController extends Controller
             'products' => $this->productsByType('export'),
             'catalogType' => 'export',
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function productToArray(Product $product): array
+    {
+        return [
+            'code' => $product->code,
+            'number' => $product->number,
+            'name' => $product->name,
+            'type' => $product->type,
+            'description' => $product->description,
+            'long_description' => $product->long_description,
+            'icon' => $product->icon,
+            'category' => $product->category,
+            'image' => $product->image,
+            'brands' => $product->images->map(fn ($image): array => [
+                'name' => $image->name,
+                'logo' => $image->logo_path,
+                'image' => $image->image_path,
+            ])->all(),
+        ];
     }
 }

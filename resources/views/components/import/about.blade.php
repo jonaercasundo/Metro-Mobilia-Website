@@ -16,12 +16,17 @@
                     >
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
 
-                        Who We Are
+                        {{ $pageContent?->eyebrow ?: 'Who We Are' }}
                     </div>
 
 
                     {{-- Heading --}}
-                    <h1
+                    @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light
+                            leading-[1.1] text-[#0d0d0d]
+                            md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1
                         class="font-serif text-4xl font-light
                             leading-[1.1] text-[#0d0d0d]
                             md:text-5xl lg:text-6xl"
@@ -33,10 +38,16 @@
                             Driven by Quality.
                         </em>
                     </h1>
+@endif
 
 
                     {{-- Introduction --}}
-                    <p
+                    @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl
+                            text-sm font-light
+                            leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p
                         class="mt-7 max-w-2xl
                             text-sm font-light
                             leading-[1.9] text-[#555]"
@@ -48,10 +59,16 @@
                         quality at the source — backed by rigorous third-party
                         testing before every delivery.
                     </p>
+@endif
 
 
                     {{-- Headquarters --}}
-                    <p
+                    @if (filled($pageContent?->supporting_text))
+<p class="mt-5 max-w-2xl
+                            text-sm font-light
+                            leading-[1.9] text-[#555]">{{ $pageContent->supporting_text }}</p>
+@else
+<p
                         class="mt-5 max-w-2xl
                             text-sm font-light
                             leading-[1.9] text-[#555]"
@@ -61,6 +78,7 @@
                         procurement, quality assurance, and client coordination
                         for projects nationwide.
                     </p>
+@endif
 
 
                     {{-- =================================================
@@ -143,8 +161,8 @@
                     >
 
                         <img
-                            src="{{ asset('images/import1.jpg') }}"
-                            alt="Metro Mobilia Corporation office reception"
+                            src="{{ asset($pageContent?->image_path ?: 'images/import1.jpg') }}"
+                            alt="{{ $pageContent?->image_alt ?: 'Metro Mobilia Corporation office reception' }}"
                             class="h-full w-full object-cover
                                 opacity-85 transition duration-700
                                 group-hover:scale-105"

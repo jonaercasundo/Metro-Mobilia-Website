@@ -44,6 +44,10 @@
             ];
         @endphp
 
+        @if (filled($pageContent?->items))
+            @php($credentials = collect($pageContent->items)->map(fn (array $item): array => ['abbr' => $item['label'], 'full' => $item['name'], 'type' => $item['description']])->all())
+        @endif
+
         <section id="credentials" class="bg-[#f5f3ee] px-6 py-20 lg:px-12 lg:py-28">
 
             <div class="mx-auto max-w-7xl">
@@ -53,20 +57,28 @@
 
                     <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-black/45">
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
-                        Compliance & Credentials
+                        {{ $pageContent?->eyebrow ?: 'Compliance & Credentials' }}
                     </div>
 
-                    <h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
+                    @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
                         Fully Licensed.
                         <br>
                         <em class="text-[#a08060]">Fully Compliant.</em>
                     </h1>
+@endif
 
-                    <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
+                    @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
                         Metro Mobilia Corporation maintains the registrations, licenses,
                         permits, and certifications required to support its procurement,
                         sourcing, importation, and supply activities.
                     </p>
+@endif
 
                 </div>
 

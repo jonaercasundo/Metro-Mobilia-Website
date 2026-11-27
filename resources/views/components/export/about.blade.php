@@ -15,12 +15,17 @@
                     >
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
 
-                        Who We Are
+                        {{ $pageContent?->eyebrow ?: 'Who We Are' }}
                     </div>
 
 
                     {{-- Heading --}}
-                    <h1
+                    @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light
+                            leading-[1.1] text-[#0d0d0d]
+                            md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1
                         class="font-serif text-4xl font-light
                             leading-[1.1] text-[#0d0d0d]
                             md:text-5xl lg:text-6xl"
@@ -32,26 +37,39 @@
                             Global Reach.
                         </em>
                     </h1>
+@endif
 
 
                     {{-- Introduction --}}
-                    <p
+                    @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl
+                            text-sm font-light
+                            leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p
                         class="mt-7 max-w-2xl
                             text-sm font-light
                             leading-[1.9] text-[#555]"
                     >
                         Metro Mobilia is a home furniture manufacturer with showrooms in China and Vietnam. We design and produce living, dining, and bedroom furniture — built with lasting materials and finished to satisfy the most discerning buyers worldwide.
                     </p>
+@endif
 
 
                     {{-- Headquarters --}}
-                    <p
+                    @if (filled($pageContent?->supporting_text))
+<p class="mt-5 max-w-2xl
+                            text-sm font-light
+                            leading-[1.9] text-[#555]">{{ $pageContent->supporting_text }}</p>
+@else
+<p
                         class="mt-5 max-w-2xl
                             text-sm font-light
                             leading-[1.9] text-[#555]"
                     >
                         Our showrooms in Shenzhen and Ho Chi Minh City let buyers experience our collections in person — touching the materials, reviewing the finishes, and specifying every detail before a single piece enters production.
                     </p>
+@endif
 
 
                     {{-- =================================================
@@ -75,8 +93,8 @@
                     >
 
                         <img
-                            src="{{ asset('images/MI_1.jpg') }}"
-                            alt="Metro Mobilia Corporation office reception"
+                            src="{{ asset($pageContent?->image_path ?: 'images/MI_1.jpg') }}"
+                            alt="{{ $pageContent?->image_alt ?: 'Metro Mobilia Corporation office reception' }}"
                             class="h-full w-full object-cover
                                 opacity-85 transition duration-700
                                 group-hover:scale-105"

@@ -27,20 +27,28 @@
 
                 <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-white/35">
                     <span class="h-px w-8 bg-[#c8b89a]/60"></span>
-                    What We Supply
+                    {{ $pageContent?->eyebrow ?: 'What We Supply' }}
                 </div>
 
-                <h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl">
+                @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl">
                     Furniture &
                     <br>
                     <em class="text-[#c8b89a]">Collections.</em>
                 </h1>
+@endif
 
-                <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/40">
+                @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/40">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/40">
                     We design and manufacture a full range of home furniture —
                     from living and dining to bedroom and outdoor — supplied
                     factory-direct from our showrooms in Shenzhen and Ho Chi Minh City.
                 </p>
+@endif
 
             </div>
 

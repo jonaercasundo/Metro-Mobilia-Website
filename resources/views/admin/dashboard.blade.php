@@ -23,7 +23,35 @@
     <main class="mx-auto max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
         <p class="text-xs font-medium uppercase tracking-[0.22em] text-[#8a795e]">Administration</p>
         <h1 class="mt-3 font-serif text-5xl font-normal">Welcome, {{ auth()->user()->name }}</h1>
-        <p class="mt-4 max-w-xl text-sm leading-7 text-[#74756e]">You are signed in to the Metro Mobilia admin portal. Website management tools can be added here.</p>
+        <p class="mt-4 max-w-xl text-sm leading-7 text-[#74756e]">Manage the product information shown in the import and export catalogs, including descriptions and product gallery images.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+            <a href="{{ route('admin.products.index', ['type' => 'import']) }}" class="group border border-[#dedbd3] bg-white p-7 transition hover:border-[#c8b89a]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#8a795e]">Import division</p>
+                <h2 class="mt-3 font-serif text-3xl">Import products</h2>
+                <p class="mt-2 text-sm text-[#74756e]">Edit products and their details, or add a new one.</p>
+                <span class="mt-6 inline-block text-sm underline decoration-[#c8b89a] underline-offset-4">Manage import products →</span>
+            </a>
+            <a href="{{ route('admin.products.index', ['type' => 'export']) }}" class="group border border-[#dedbd3] bg-white p-7 transition hover:border-[#c8b89a]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#8a795e]">Export division</p>
+                <h2 class="mt-3 font-serif text-3xl">Export products</h2>
+                <p class="mt-2 text-sm text-[#74756e]">Edit products and their details, or add a new one.</p>
+                <span class="mt-6 inline-block text-sm underline decoration-[#c8b89a] underline-offset-4">Manage export products →</span>
+            </a>
+        </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <a href="{{ route('admin.content.index', 'import') }}" class="border border-[#dedbd3] bg-white p-7 transition hover:border-[#c8b89a]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#8a795e]">Import division</p>
+                <h2 class="mt-3 font-serif text-3xl">Import page content</h2>
+                <p class="mt-2 text-sm text-[#74756e]">Update section headings, descriptions, and supporting images.</p>
+                <span class="mt-6 inline-block text-sm underline decoration-[#c8b89a] underline-offset-4">Edit Import page →</span>
+            </a>
+            <a href="{{ route('admin.content.index', 'export') }}" class="border border-[#dedbd3] bg-white p-7 transition hover:border-[#c8b89a]">
+                <p class="text-xs uppercase tracking-[0.18em] text-[#8a795e]">Export division</p>
+                <h2 class="mt-3 font-serif text-3xl">Export page content</h2>
+                <p class="mt-2 text-sm text-[#74756e]">Update section headings, descriptions, and supporting images.</p>
+                <span class="mt-6 inline-block text-sm underline decoration-[#c8b89a] underline-offset-4">Edit Export page →</span>
+            </a>
+        </div>
         <a href="{{ route('home') }}" class="mt-10 inline-flex border border-[#c8b89a] px-5 py-3 text-sm transition hover:bg-white">View the website</a>
     </main>
 </body>

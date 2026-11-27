@@ -8,20 +8,28 @@
 
                     <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-black/45">
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
-                        Our Operations
+                        {{ $pageContent?->eyebrow ?: 'Our Operations' }}
                     </div>
 
-                    <h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
+                    @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
                         Built for
                         <br>
                         <em class="text-[#a08060]">Nationwide</em> Delivery.
                     </h1>
+@endif
 
-                    <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
+                    @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
                         Our procurement, warehouse, and logistics operations are structured
                         to support large-scale government and institutional requirements,
                         from sourcing and quality assurance through final delivery.
                     </p>
+@endif
 
                 </div>
 
@@ -35,8 +43,8 @@
                             active: 0,
                             images: [
                                 {
-                                    src: '{{ asset('images/warehouse_01.jpg') }}',
-                                    alt: 'Metro Mobilia warehouse operations',
+                                    src: '{{ asset($pageContent?->image_path ?: 'images/warehouse_01.jpg') }}',
+                                    alt: "{{ $pageContent?->image_alt ?: 'Metro Mobilia warehouse operations' }}",
                                     label: 'Operations',
                                     caption: 'Reliable logistics, organized inventory, and coordinated delivery supporting projects across the Philippines.'
                                 },

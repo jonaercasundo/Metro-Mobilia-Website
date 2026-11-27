@@ -56,7 +56,7 @@
                 if (!empty($product['image'])) {
                     $galleryImages->push([
                         'label' => 'Overview',
-                        'src'   => asset('images/' . $product['image']),
+                        'src'   => str_starts_with($product['image'], 'storage/') ? asset($product['image']) : asset('images/' . $product['image']),
                     ]);
                 }
 
@@ -66,7 +66,7 @@
                         if ($brandImage) {
                             $galleryImages->push([
                                 'label' => $brand['name'],
-                                'src'   => asset('images/' . $brandImage),
+                                'src'   => str_starts_with($brandImage, 'storage/') ? asset($brandImage) : asset('images/' . $brandImage),
                             ]);
                         }
                     }
@@ -222,7 +222,7 @@
                                             >
                                             @if(!empty($brand['logo']))
                                                 <img
-                                                    src="{{ asset('images/' . $brand['logo']) }}"
+                                                    src="{{ str_starts_with($brand['logo'], 'storage/') ? asset($brand['logo']) : asset('images/' . $brand['logo']) }}"
                                                     alt="{{ $brand['name'] }}"
                                                     class="h-4 w-auto object-contain opacity-80 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
                                                 >
@@ -280,7 +280,7 @@
                                     @if(!empty($variant['image']))
                                         <div class="relative h-40 w-full flex-shrink-0 overflow-hidden bg-[#222] sm:h-auto sm:w-40">
                                             <img
-                                                src="{{ asset('images/' . $variant['image']) }}"
+                                                src="{{ str_starts_with($variant['image'], 'storage/') ? asset($variant['image']) : asset('images/' . $variant['image']) }}"
                                                 alt="{{ $variant['name'] }}"
                                                 class="h-full w-full object-cover object-center opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                                                 loading="lazy"

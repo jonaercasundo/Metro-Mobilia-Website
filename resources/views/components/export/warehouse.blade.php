@@ -8,20 +8,28 @@
 
                     <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-black/45">
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
-                        Our Operations
+                        {{ $pageContent?->eyebrow ?: 'Our Operations' }}
                     </div>
 
-                        <h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
+                        @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
                             Discover
                             <br>
                             <em class="text-[#a08060]">Imported</em> Collections.
                         </h1>
+@endif
 
-                        <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
+                        @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
                             Experience our carefully curated selection of imported furniture, materials,
                             and finishes in person. Our showroom offers an opportunity to explore each
                             collection, appreciate its details, and find pieces that complement your space.
                         </p>
+@endif
                 </div>
 
 
@@ -34,8 +42,8 @@
                             active: 0,
                             images: [
                                 {
-                                    src: '{{ asset('images/export_showroom_1.jpg') }}',
-                                    alt: 'Metro Mobilia showroom furniture collection',
+                                    src: '{{ asset($pageContent?->image_path ?: 'images/export_showroom_1.jpg') }}',
+                                    alt: "{{ $pageContent?->image_alt ?: 'Metro Mobilia showroom furniture collection' }}",
                                     label: 'Furniture Collection',
                                     caption: 'Explore thoughtfully curated furniture collections designed to bring comfort, character, and timeless style to every space.'
                                 },

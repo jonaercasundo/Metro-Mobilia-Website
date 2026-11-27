@@ -34,6 +34,10 @@
             ];
         @endphp
 
+        @if (filled($pageContent?->items))
+            @php($clients = collect($pageContent->items)->map(fn (array $item): array => ['type' => $item['label'], 'name' => $item['name'], 'description' => $item['description']])->all())
+        @endif
+
         <section id="clients" class="bg-[#0d0d0d] px-6 py-20 text-white lg:px-12 lg:py-28">
 
             <div class="mx-auto max-w-7xl">
@@ -43,21 +47,29 @@
 
                     <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-white/35">
                         <span class="h-px w-8 bg-[#c8b89a]/60"></span>
-                        Who We Serve
+                        {{ $pageContent?->eyebrow ?: 'Who We Serve' }}
                     </div>
 
-                    <h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl">
+                    @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] md:text-5xl lg:text-6xl">
                         Trusted by
                         <br>
                         <em class="text-[#c8b89a]">Institutions.</em>
                     </h1>
+@endif
 
-                    <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/45">
+                    @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/45">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-white/45">
                         Metro Mobilia Corporation works with government agencies, schools,
                         institutions, local government units, and corporate organizations
                         across the Philippines — providing dependable procurement,
                         sourcing, and delivery solutions.
                     </p>
+@endif
 
                 </div>
 

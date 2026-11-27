@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\PageSectionController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +34,10 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/content/{division}', [PageSectionController::class, 'index'])->name('content.index');
+    Route::get('/content/{division}/{section}', [PageSectionController::class, 'edit'])->name('content.edit');
+    Route::put('/content/{division}/{section}', [PageSectionController::class, 'update'])->name('content.update');
+    Route::resource('products', AdminProductController::class)->except('show');
     Route::get('/', [AuthController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

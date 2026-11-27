@@ -8,20 +8,28 @@
 
                     <div class="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-black/45">
                         <span class="h-px w-8 bg-[#c8b89a]"></span>
-                        Get In Touch
+                        {{ $pageContent?->eyebrow ?: 'Get In Touch' }}
                     </div>
 
-                        <h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
+                        @if (filled($pageContent?->heading))
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl whitespace-pre-line">{{ $pageContent->heading }}</h1>
+@else
+<h1 class="font-serif text-4xl font-light leading-[1.1] text-[#0d0d0d] md:text-5xl lg:text-6xl">
                             Let's Build Your
                             <br>
                             <em class="text-[#a08060]">Next Collection.</em>
                         </h1>
+@endif
 
-                        <p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
+                        @if (filled($pageContent?->description))
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">{{ $pageContent->description }}</p>
+@else
+<p class="mt-7 max-w-2xl text-sm font-light leading-[1.9] text-[#555]">
                             Get in touch with our design and production teams. Whether you are seeking factory-direct 
                             orders, custom manufacturing, or wish to visit our showrooms in Shenzhen and Ho Chi Minh City, 
                             we are here to bring your vision to life.
                         </p>
+@endif
 
                 </div>
 
